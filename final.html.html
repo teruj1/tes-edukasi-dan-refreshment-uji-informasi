@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TERUJI - Uji Infomu, Jawab Nasabah dengan Yakin</title>
+<meta name="claude:search" content="Kuis interaktif untuk agen chat WhatsApp Halo BCA tentang penyesuaian biaya admin per 1 Januari 2027. Ada materi ringkas, soal pilihan ganda dan simulasi balasan chat, penghitung waktu, kunci anti asal jawab, laporan kelulusan ke WhatsApp, dan halaman rekap untuk team leader.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:linear-gradient(135deg,#003d79,#0f172a);color:#1e293b;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:1rem;perspective:1000px;overflow-x:hidden}
+.app{background:#fff;width:100%;max-width:500px;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45);position:relative;z-index:2}
+.hdr{background:#003d79;color:#fff;padding:.9rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hdr h1{font-size:.9rem;color:#7dd3fc}
+.badges{display:flex;gap:5px;align-items:center}
+.tag{background:rgba(255,255,255,.2);padding:3px 8px;border-radius:10px;font-size:.73rem;font-weight:700}
+.strk{background:#f59e0b;color:#451a03;padding:3px 8px;border-radius:10px;font-size:.73rem;font-weight:800}
+.tmr{background:#0284c7;color:#fff;padding:3px 8px;border-radius:10px;font-size:.78rem;font-weight:800;min-width:38px;text-align:center;transition:.3s}
+.tmr.warn{background:#dc2626;animation:pulse .5s infinite alternate}
+.prog{height:5px;background:#e2e8f0}
+.fill{height:100%;background:#10b981;width:0%;transition:.4s ease}
+.t-track{height:6px;background:#f1f5f9;width:100%;overflow:hidden}
+.t-bar{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#0284c7);transform-origin:left}
+.t-bar.warn{background:linear-gradient(90deg,#f87171,#dc2626)}
+.pad{padding:1.25rem}
+.bounce-in{animation:bounceIn .5s cubic-bezier(.215,.61,.355,1)}
+.bounce-ok{animation:bounceOk .45s ease}
+.flip-in{animation:flipIn .5s ease backwards}
+.shake{animation:shake .4s ease}
+.pop{animation:pop .35s ease}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.9) translateY(16px)}60%{opacity:1;transform:scale(1.02) translateY(-4px)}100%{transform:scale(1) translateY(0)}}
+@keyframes bounceOk{0%,100%{transform:scale(1)}40%{transform:scale(1.04)}70%{transform:scale(.98)}}
+@keyframes flipIn{0%{opacity:0;transform:rotateX(-85deg)}100%{opacity:1;transform:rotateX(0)}}
+@keyframes shake{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.inp{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:8px;font-size:.92rem;margin-bottom:10px}
+.pw-wrap{position:relative;margin-bottom:10px}
+.pw-wrap .inp{margin-bottom:0;padding-right:42px}
+.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem}
+.btn{width:100%;padding:12px;border:none;border-radius:9px;font-size:.92rem;font-weight:800;cursor:pointer;margin-top:6px}
+.bp{background:#0066cc;color:#fff}.br{background:#dc2626;color:#fff}.bw{background:#25d366;color:#064e3b}.bc{background:#0f172a;color:#fff}.bg{background:#e2e8f0;color:#334155}
+.sop{background:#eff6ff;border-left:4px solid #0066cc;padding:.85rem;border-radius:8px;font-size:.83rem;margin-bottom:.85rem;line-height:1.45}
+.sop.r{background:#fef2f2;border-color:#dc2626}.sop.g{background:#ecfdf5;border-color:#059669}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;margin:.75rem 0;border-radius:8px;overflow:hidden}
+.tbl th{background:#003d79;color:#fff;padding:7px 9px;text-align:left}
+.tbl td{padding:6px 9px;border-bottom:1px solid #e2e8f0}
+.tbl tr:nth-child(even){background:#f8fafc}
+.wa-box{background:#efeae2;border-radius:12px;overflow:hidden;margin-bottom:.85rem;border:1px solid #d1d5db;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.wa-top{background:#075e54;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:9px;font-size:.82rem}
+.wa-av{width:30px;height:30px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.wa-name{font-weight:700;line-height:1.2}.wa-stat{font-size:.68rem;color:#a7f3d0}
+.wa-body{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.wa-bbl{background:#fff;color:#111b21;padding:9px 12px 18px 12px;border-radius:0 10px 10px 10px;font-size:.83rem;line-height:1.45;position:relative;max-width:90%;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.15);animation:pop .35s ease}
+.wa-bbl::before{content:"";position:absolute;top:0;left:-8px;border-width:0 8px 10px 0;border-style:solid;border-color:transparent #fff transparent transparent}
+.wa-out{background:#d9fdd3;color:#111b21;padding:9px 12px 18px 12px;border-radius:10px 0 10px 10px;font-size:.83rem;line-height:1.45;position:relative;max-width:90%;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,.15);animation:bounceIn .4s ease}
+.wa-out::before{content:"";position:absolute;top:0;right:-8px;border-width:10px 8px 0 0;border-style:solid;border-color:#d9fdd3 transparent transparent transparent}
+.wa-time{position:absolute;right:9px;bottom:4px;font-size:.65rem;color:#667781;display:flex;align-items:center;gap:3px}
+.tick{color:#53bdeb;font-weight:900;font-size:.75rem}
+.q{font-size:.95rem;font-weight:700;margin-bottom:.85rem;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;padding:11px;border-radius:8px;margin-bottom:8px;font-size:.85rem;cursor:pointer;line-height:1.4;transform-origin:top}
+.opt.ok{background:#dcfce7;border-color:#059669;color:#065f46;font-weight:700}.opt.no{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.fb{padding:.8rem;border-radius:7px;font-size:.83rem;margin-top:8px;display:none;line-height:1.45;white-space:pre-line}
+.fb.ok{background:#ecfdf5;color:#065f46;border-left:4px solid #059669}.fb.no{background:#fef2f2;color:#991b1b;border-left:4px solid #dc2626}
+.sla-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #93c5fd;border-radius:10px;padding:.75rem;margin:.7rem 0;text-align:center}
+.sla-badge{display:inline-block;background:#003d79;color:#7dd3fc;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:800;margin-bottom:4px}
+.sla-sub{font-size:.78rem;color:#1e3a8a;font-weight:600}
+.rep{background:#f8fafc;border:1px dashed #94a3b8;padding:.85rem;border-radius:8px;font-family:monospace;font-size:.8rem;white-space:pre-line;margin:.75rem 0;text-align:left}
+.lock-ov{position:absolute;inset:0;background:rgba(15,23,42,.95);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5rem;z-index:50}
+.lock-ico{font-size:3rem;margin-bottom:.5rem;animation:shake .5s infinite}
+.lock-cnt{font-size:2.8rem;font-weight:900;color:#f87171;margin:.5rem 0}
+.hide{display:none!important}
+#cfx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99}
+body{padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(safe-area-inset-bottom))}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 .8rem}.chip{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:6px 8px;font-size:.74rem;line-height:1.35;flex:1 1 130px}.chip b{display:block;font-size:.95rem;color:#003d79}.err{color:#dc2626;font-size:.8rem;font-weight:700;min-height:1.1em;margin-bottom:4px}.ta{width:100%;min-height:100px;border:2px solid #cbd5e1;border-radius:8px;padding:9px;font-size:.76rem;font-family:monospace;margin-bottom:6px}.sum{display:flex;gap:6px;flex-wrap:wrap;margin:.6rem 0}.sum div{flex:1 1 90px;background:#eff6ff;border-radius:8px;padding:7px;text-align:center;font-size:.72rem;color:#1e3a8a}.sum b{display:block;font-size:1.1rem;color:#003d79}
+.bdgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:.5rem 0}.bd{flex:1 1 90px;max-width:110px;border-radius:10px;padding:7px 4px;font-size:.68rem;background:#fef3c7;border:1px solid #fbbf24;color:#78350f;font-weight:700;line-height:1.25;animation:pop .35s ease backwards}.bd.off{background:#f1f5f9;border-color:#cbd5e1;color:#94a3b8}.bd span{display:block;font-size:1.3rem}.bd small{display:block;font-weight:400;font-size:.62rem}
+.lnk{background:none;border:none;color:#64748b;font-size:.74rem;text-decoration:underline;cursor:pointer;margin:0 0 6px;padding:0;display:block}
+.mnu{background:#e2e8f0;border:none;color:#334155;border-radius:8px;padding:5px 10px;font-size:.75rem;font-weight:700;cursor:pointer;float:right}.tabs{display:flex;gap:6px;margin-bottom:8px}.tab{flex:1;padding:8px;border:none;border-radius:8px;background:#e2e8f0;color:#334155;font-weight:800;font-size:.8rem;cursor:pointer}.tab.on{background:#003d79;color:#fff}
+.mute{background:none;border:none;color:#fff;font-size:.95rem;line-height:1;padding:0 2px;opacity:.8;cursor:pointer;flex-shrink:0}.strk,.tag{white-space:nowrap}.badges{gap:4px}
+.ftr{text-align:center;font-size:.7rem;color:#94a3b8;padding:.6rem 1rem .9rem;border-top:1px solid #f1f5f9}
+</style>
+</head>
+<body>
+<canvas id="cfx"></canvas>
+<div class="app" id="box">
+  <div class="lock-ov hide" id="lockScreen">
+    <div class="lock-ico">🔒</div>
+    <h2 style="color:#fca5a5;font-size:1.15rem">AKSES DIKUNCI SEMENTARA</h2>
+    <p style="font-size:.83rem;color:#cbd5e1;margin-top:6px;line-height:1.45">Terdeteksi <b>3x salah / asal menjawab</b>.<br>Baca kembali ketentuan dengan teliti sebelum mencoba lagi.</p>
+    <div class="lock-cnt" id="lockSec">15</div>
+    <p style="font-size:.75rem;color:#94a3b8">Sistem otomatis terbuka setelah hitung mundur selesai...</p>
+  </div>
+
+  <div class="hdr">
+    <h1>🎯 TERUJI</h1>
+    <div class="badges"><span class="strk hide" id="stk">Streak 0</span><span class="tmr hide" id="tmr">0</span><button type="button" class="mute" id="bMute" title="Suara">🔊</button><span class="tag" id="st">Login</span></div>
+  </div>
+  <div class="prog"><div class="fill" id="bar"></div></div>
+  <div class="t-track hide" id="tTrack"><div class="t-bar" id="tBar"></div></div>
+  <div class="pad bounce-in" id="s1">
+    <button type="button" class="mnu" id="bMenu">☰ Menu</button>
+    <h2 style="color:#003d79;font-size:1.6rem;font-weight:900;letter-spacing:.5px;margin-bottom:0">🎯 TERUJI</h2>
+    <p style="font-size:.82rem;font-weight:700;color:#0284c7;margin-bottom:4px">Tes Edukasi & Refreshment Uji Informasi</p>
+    <p style="font-size:.85rem;color:#1e293b;margin-bottom:6px">Yakin infomu paling update? Buktikan, lalu jawab nasabah dengan percaya diri.</p>
+    <p style="font-size:.82rem;color:#dc2626;font-weight:700;margin-bottom:.9rem">Wajib Nilai 100 | Anti-Spam Aktif (3x Salah = Lock 15 detik).</p>
+    <input type="text" id="nm" class="inp" placeholder="Nama Online - Nama Lengkap">
+    <div class="pw-wrap"><input type="password" id="pw" class="inp" placeholder="Masukkan Password Mulai..."><button type="button" class="eye" id="tPw">👁️</button></div>
+    <div class="err" id="err"></div>
+    <button type="button" class="btn bp" id="bSheet">MULAI</button>
+  </div>
+  <div class="pad hide" id="sInfo">
+    <h2 style="color:#003d79;font-size:1.02rem;margin-bottom:4px">📌 Cheat-Sheet Biaya Admin BCA 2027</h2>
+    <p style="font-size:.78rem;color:#475569;line-height:1.4">Berlaku efektif <b>1 Januari 2027</b> (sudah mencakup biaya admin rekening & kartu):</p>
+    <table class="tbl">
+      <tr><th>Jenis Produk / Kartu</th><th>Biaya Bulanan</th></tr>
+      <tr><td>Tahapan / Gold - Blue GPN</td><td><b>Rp16.000</b></td></tr>
+      <tr><td>Tahapan / Gold - Blue Mastercard & Counter</td><td><b>Rp17.000</b></td></tr>
+      <tr><td>Tahapan / Gold - Gold GPN</td><td><b>Rp18.500</b></td></tr>
+      <tr><td>Tahapan / Gold - Gold Mastercard</td><td><b>Rp19.000</b></td></tr>
+      <tr><td>Tahapan / Gold - Platinum GPN</td><td><b>Rp21.000</b></td></tr>
+      <tr><td>Tahapan / Gold - Platinum Mastercard</td><td><b>Rp22.000</b></td></tr>
+      <tr><td>Tapres (Tapres Mastercard)</td><td><b>Rp19.000</b></td></tr>
+      <tr><td>Tahapan Xpresi & TabunganKu</td><td><b>Tetap / Tidak Berubah</b></td></tr>
+    </table>
+    <p style="font-size:.75rem;color:#dc2626;font-weight:700;margin-bottom:.6rem">*Pahami baik-baik sebelum mulai. Tabel ini tertutup saat asesmen berjalan!</p>
+    <button type="button" class="btn bp" id="bStart">Saya Paham, Mulai Asesmen Sekarang!</button>
+  </div>
+  <div class="pad hide" id="s2">
+    <div id="cBox"></div>
+    <div class="q" id="qTxt"></div>
+    <div id="oBox"></div>
+    <div class="fb" id="fBox"></div>
+    <button type="button" class="btn bp hide" id="bNext">Lanjut</button>
+    <button type="button" class="btn br hide" id="bRetry">Ulangi dari Soal 1 (Soal & Jawaban Diacak)</button>
+  </div>
+  <div class="pad hide" id="s3" style="text-align:center">
+    <h2 style="color:#059669;font-size:1.25rem">🎉 LULUS SEMPURNA! 🎉</h2>
+    <div style="font-size:2.2rem;font-weight:900;color:#003d79;margin:2px 0">100 / 100</div>
+    <div class="sla-card" id="slaBox">
+      <div class="sla-badge" id="slaBadge">⚡ FLASH RESPONDER</div>
+      <div class="sla-sub" id="slaSub">Rata-rata kecepatan respons: 0 /soal</div>
+    </div>
+    <div class="bdgs" id="bdg"></div>
+    <p style="font-size:.78rem;color:#64748b">Kirim atau salin laporan kelulusan TERUJI di bawah ini:</p>
+    <div class="rep" id="rWa"></div>
+    <button type="button" class="btn bw" id="bWa">Kirim Laporan ke WhatsApp</button>
+    <button type="button" class="btn bc" id="bCp">📋 Salin Teks Laporan</button>
+    <button type="button" class="btn bg" onclick="location.reload()">Ulangi Asesmen</button>
+  </div>
+  <div class="pad hide" id="sMenu">
+    <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:8px">☰ Menu</h2>
+    <button type="button" class="btn bp" id="bMK">🔑 Masukkan Kode Soal dari TL</button>
+    <button type="button" class="btn bc" id="bMT">📊 Menu TL (khusus TL)</button>
+    <button type="button" class="btn bg" id="bMBack">← Kembali</button>
+  </div>
+  <div class="pad hide" id="sKode">
+    <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:4px">🔑 Kode Soal dari TL</h2>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">Tempel kode dari TL untuk menambah soal. Kosongkan kalau tidak ada.</p>
+    <textarea class="ta" id="kode" style="min-height:70px" placeholder="Tempel Kode Soal di sini"></textarea>
+    <div class="err" id="kErr"></div>
+    <button type="button" class="btn bp" id="bKLoad">Muat Soal</button>
+    <button type="button" class="btn bg" id="bKBack">← Menu</button>
+  </div>
+  <div class="pad hide" id="sGate">
+    <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:4px">📊 Menu TL</h2>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:8px">Khusus team leader. Masukkan password.</p>
+    <input type="password" class="inp" id="tlPw" placeholder="Password TL">
+    <div class="err" id="tlGErr"></div>
+    <button type="button" class="btn bc" id="tlGo">Masuk</button>
+    <button type="button" class="btn bg" id="bGBack">← Menu</button>
+  </div>
+  <div class="pad hide" id="sTL">
+    <h2 style="color:#003d79;font-size:1.02rem;margin-bottom:4px">📊 Menu TL</h2>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">Pantau hasil agen dan buat soal tambahan.</p>
+    <div class="tabs"><button type="button" class="tab on" id="tabRek">Rekap</button><button type="button" class="tab" id="tabVal">Validasi</button><button type="button" class="tab" id="tabBuat">Buat Soal</button></div>
+    <div id="tlRek"><textarea class="ta" id="taRep" placeholder="Tempel laporan TERUJI di sini..."></textarea>
+    <textarea class="ta" id="taRos" style="min-height:60px" placeholder="Daftar agen, satu nama per baris (opsional)"></textarea>
+    <button type="button" class="btn bp" id="bRekap">Hitung Rekap</button>
+    <button type="button" class="btn bg" id="bSampel">Isi data contoh</button>
+    <div id="rekapOut"></div></div>
+    <div id="tlVal" class="hide"><p style="font-size:.78rem;color:#475569;margin-bottom:6px">Tempel laporan agen untuk memeriksa apakah isinya masih asli dan wajar.</p><textarea class="ta" id="taVal" placeholder="Tempel laporan TERUJI di sini..."></textarea><button type="button" class="btn bp" id="bVal">Periksa Keaslian</button><button type="button" class="btn bg" id="bValS">Isi contoh laporan</button><div id="valOut"></div></div>
+    <div id="tlBuat" class="hide">
+    <h3 style="color:#003d79;font-size:.92rem;margin:.9rem 0 4px">✏️ Buat soal sendiri</h3>
+    <p style="font-size:.76rem;color:#475569;margin-bottom:6px">Untuk info baru. Isi sesuai sumber resmi, lalu kirim Kode Soal ke agen lewat WhatsApp.</p>
+    <textarea class="ta" id="tlM" style="min-height:50px" placeholder="Info singkat yang tampil di atas soal"></textarea>
+    <input class="inp" id="tlQ" placeholder="Pertanyaan">
+    <input class="inp" id="tlA" placeholder="Jawaban BENAR">
+    <input class="inp" id="tlB" placeholder="Jawaban salah 1">
+    <input class="inp" id="tlC" placeholder="Jawaban salah 2">
+    <input class="inp" id="tlI" placeholder="Penjelasan jawaban">
+    <div class="err" id="tlErr"></div>
+    <button type="button" class="btn bp" id="tlAdd">Tambah soal</button>
+    <div id="tlList" style="margin-top:6px"></div>
+    <button type="button" class="btn bc" id="tlCopy">📋 Salin Kode Soal</button>
+    <textarea class="ta hide" id="tlCode" readonly style="min-height:60px;margin-top:6px"></textarea></div>
+    <button type="button" class="btn bg" id="bBack">← Kembali</button>
+  </div>
+<div class="ftr">Project by Lintang Pratama</div>
+</div>
+<script>
+const BATAS_MERAH = 60;
+const LOCK_DETIK = 15;
+const PASS_MULAI = "socmedsmg";
+const S = [
+  {t:"",m:"INFO 1 (UMUM): Efektif 1 Januari 2027, BCA menyesuaikan biaya admin bulanan yang sudah mencakup biaya admin rekening dan kartu.",q:"Kapan penyesuaian biaya admin bulanan BCA berlaku efektif dan apa saja komponennya?",o:["Efektif 1 Januari 2027, sudah mencakup biaya admin rekening dan kartu.","Efektif 1 Desember 2026, hanya mencakup biaya admin rekening saja, tanpa kartu.","Efektif 1 Januari 2027, belum termasuk biaya admin kartu bulanan."],b:0,i:"Berlaku 1 Januari 2027, mencakup biaya admin rekening & kartu."},
+  {t:"",m:"INFO 2 (BLUE & COUNTER): Tahapan & Tahapan Gold per 1 Jan 2027: Debit BCA Blue GPN = Rp16.000 | Blue Mastercard = Rp17.000 | Kartu Khusus Counter = Rp17.000.",q:"Berapa biaya admin bulanan Tahapan/Tahapan Gold untuk Debit BCA Blue GPN dan Blue Mastercard?",o:["Blue GPN Rp15.000 dan Blue Mastercard Rp16.000.","Blue GPN Rp16.000 dan Blue Mastercard Rp17.000.","Blue GPN Rp17.000 dan Blue Mastercard Rp18.500."],b:1,i:"Blue GPN Rp16.000; Blue Mastercard & Kartu Khusus Counter Rp17.000."},
+  {t:"r",m:"INFO 3 (GOLD): Tahapan & Tahapan Gold per 1 Jan 2027: Debit BCA Gold GPN = Rp18.500 | Debit BCA Gold Mastercard = Rp19.000.",q:"Nasabah Tahapan menggunakan kartu Debit BCA Gold GPN. Berapa biaya admin bulanannya per 1 Jan 2027?",o:["Rp17.000","Rp18.500","Rp19.000"],b:1,i:"Debit BCA Gold GPN Rp18.500; Gold Mastercard Rp19.000."},
+  {t:"r",m:"INFO 4 (PLATINUM): Tahapan & Tahapan Gold per 1 Jan 2027: Debit BCA Platinum GPN = Rp21.000 | Debit BCA Platinum Mastercard = Rp22.000.",q:"Berapa rincian biaya admin bulanan untuk kartu Debit BCA Platinum GPN dan Platinum Mastercard?",o:["Platinum GPN Rp20.000 dan Platinum Mastercard Rp21.000.","Platinum GPN Rp21.000 dan Platinum Mastercard Rp22.000.","Platinum GPN Rp19.000 dan Platinum Mastercard Rp22.000."],b:1,i:"Platinum GPN Rp21.000; Platinum Mastercard Rp22.000."},
+  {t:"g",m:"INFO 5 (TAPRES & PENGECUALIAN): Tapres (Tapres Mastercard) = Rp19.000. Khusus Tahapan Xpresi & TabunganKu, biaya admin bulanan tetap / tidak berubah.",q:"Berapa biaya admin Tapres Mastercard per 1 Jan 2027, dan rekening apa yang biayanya tetap?",o:["Tapres Mastercard Rp19.000; yang tetap Tahapan Xpresi & TabunganKu.","Tapres Mastercard Rp18.500; yang tetap hanya rekening TabunganKu.","Tapres Mastercard Rp21.000; yang tetap Tahapan Gold & Tahapan Xpresi."],b:0,i:"Tapres Mastercard Rp19.000; Tahapan Xpresi & TabunganKu tidak berubah."},
+  {t:"wa",sender:"NASABAH",jam:"09:14",jamOut:"09:15",m:"Min, kok biaya admin Tahapan Blue Mastercard saya jadi 17rb ya? Ada perubahan ya? 😕",q:"Pilih balasan chat WA yang paling empatik, akurat, dan sesuai standar layanan digital BCA:",o:["Mohon maaf atas ketidaknyamanannya Bapak/Ibu. Betul, mulai 1 Januari 2027 biaya admin bulanan Tahapan Blue Mastercard disesuaikan menjadi Rp17.000, sudah mencakup biaya admin rekening dan kartu, dalam rangka mempertahankan standar pelayanan yang berkualitas.","Halo Bapak/Ibu, memang ada aturan baru dari pusat per 1 Januari 2027, biaya admin naik jadi Rp17.000 untuk semua kartu Blue. Itu sudah ketentuan kantor pusat, jadi mohon dimaklumi saja ya, kami tidak bisa mengubahnya. Terima kasih atas pengertiannya, Bapak/Ibu.","Silakan cek informasi lengkapnya di website resmi bca.co.id ya Bapak/Ibu, karena sejak Januari 2027 tarif memang sudah berubah. Untuk rincian nominalnya, silakan lihat sendiri di sana, terima kasih atas pengertian dan kesabaran Bapak/Ibu, kami harap bisa dimaklumi."],b:0,i:"Gunakan empati di awal, konfirmasi nominal akurat (Rp17.000 untuk Blue Mastercard), jelaskan cakupan (rekening & kartu), dan sebut alasan sesuai pengumuman resmi BCA (mempertahankan standar pelayanan yang berkualitas)."},
+  {t:"wa",sender:"NASABAH",jam:"10:27",jamOut:"10:28",m:"Min, saya sama istri sama-sama pakai Tahapan Gold. Kok admin dia Rp18.500 tapi saya Rp19.000 ya?",q:"Pilih balasan chat WA yang paling jelas dan akurat:",o:["Mohon maaf Bapak/Ibu, perbedaan tersebut dikarenakan jenis kartunya. Per 1 Januari 2027, Debit BCA Gold GPN dikenakan Rp18.500 sedangkan Gold Mastercard Rp19.000 (sudah mencakup admin rekening dan kartu).","Halo Bapak/Ibu, seharusnya semua kartu Gold dikenakan biaya sama rata Rp19.000. Mungkin terjadi kesalahan sistem pada salah satu rekening.","Untuk perbedaan biaya admin bulanan tersebut, silakan cek kembali tanggal buka rekening masing-masing ya Bapak/Ibu."],b:0,i:"Debit BCA Gold GPN = Rp18.500, sedangkan Gold Mastercard = Rp19.000 (sudah mencakup biaya admin rekening & kartu)."},
+  {t:"",m:"INFO 6 (GOLD MASTERCARD): Tahapan & Tahapan Gold per 1 Jan 2027: Debit BCA Gold Mastercard = Rp19.000.",q:"Nasabah memakai Debit BCA Gold Mastercard. Berapa biaya admin bulanannya per 1 Jan 2027?",o:["Rp18.500","Rp19.000","Rp22.000"],b:1,i:"Debit BCA Gold Mastercard Rp19.000 (Gold GPN Rp18.500)."},
+  {t:"wa",sender:"NASABAH",jam:"13:05",jamOut:"13:06",m:"Min, rekening TabunganKu saya ikut naik adminnya juga ga per Januari?",q:"Pilih balasan chat WA yang paling akurat dan sopan:",o:["Mohon maaf Bapak/Ibu, TabunganKu juga naik menjadi Rp17.000 mulai 1 Januari 2027, sama seperti jenis Tahapan lainnya. Mohon dimaklumi ya, terima kasih banyak atas pengertian Bapak/Ibu.","Baik Bapak/Ibu, untuk TabunganKu biaya admin bulanannya tetap atau tidak berubah pada penyesuaian per 1 Januari 2027, sama seperti Tahapan Xpresi. Terima kasih atas pertanyaannya.","Silakan cek sendiri di website resmi bca.co.id ya Bapak/Ibu, karena kami belum bisa memastikan apakah TabunganKu ikut berubah atau tidak. Terima kasih."],b:1,i:"Tahapan Xpresi & TabunganKu tidak berubah."},
+  {t:"",m:"INFO 7 (KARTU KHUSUS COUNTER): Tahapan & Tahapan Gold per 1 Jan 2027: Kartu Khusus Counter = Rp17.000.",q:"Nasabah Tahapan memakai Kartu Khusus Counter. Berapa biaya admin bulanannya per 1 Jan 2027?",o:["Rp16.000","Rp17.000","Rp18.500"],b:1,i:"Kartu Khusus Counter Rp17.000 (sama dengan Blue Mastercard)."}
+];
+let maxStr=0,fastCnt=0,waWrong=0,wrongQ=[],kodeLoaded=false,tlSoal=[];
+const BDG=[
+  {i:"🎯",n:"Lulus sekali jalan",h:"Lulus tanpa mengulang",f:()=>tryCnt===1},
+  {i:"🧐",n:"Tidak asal klik",h:"Tidak ada jawaban salah yang diklik kurang dari 2 detik",f:()=>fastCnt===0},
+  {i:"💬",n:"Balasan chat jago",h:"Semua simulasi chat WA benar",f:()=>waWrong===0},
+  {i:"🔥",n:"Streak 5",h:"5 jawaban benar berturut-turut",f:()=>maxStr>=5},
+  {i:"💪",n:"Pantang menyerah",h:"Lulus setelah mengulang minimal 2 kali",f:()=>tryCnt>=3}
+];
+let qList=[],idx=0,uNm="",msg="",tryCnt=1,curOk=0,prevSeq={},startTime=0,qStart=0,tmrId=null,detik=0,streak=0,spamCnt=0,lockCnt=0;
+let muted=false;function sfx(type){if(muted)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.12,ctx.currentTime);
+    if(type==="ok"){o.type="sine";o.frequency.setValueAtTime(523,ctx.currentTime);o.frequency.setValueAtTime(659,ctx.currentTime+0.1);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);o.start();o.stop(ctx.currentTime+0.3);}
+    else if(type==="no"){o.type="sawtooth";o.frequency.setValueAtTime(190,ctx.currentTime);o.frequency.setValueAtTime(140,ctx.currentTime+0.15);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.35);o.start();o.stop(ctx.currentTime+0.35);}
+    else if(type==="win"){[523,659,784,1046].forEach((f,i)=>{const os=ctx.createOscillator(),gn=ctx.createGain();os.connect(gn);gn.connect(ctx.destination);os.frequency.value=f;gn.gain.setValueAtTime(0.1,ctx.currentTime+i*0.1);gn.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.1+0.35);os.start(ctx.currentTime+i*0.1);os.stop(ctx.currentTime+i*0.1+0.35);});}
+  }catch(e){}
+}
+function acakSoal(){
+  qList=S.map((item,i)=>({...item,uid:i}));
+  for(let i=qList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qList[i],qList[j]]=[qList[j],qList[i]];}qList=[...qList.filter(x=>x.t!=="wa"),...qList.filter(x=>x.t==="wa")];
+}
+document.getElementById("tPw").onclick=()=>{const p=document.getElementById("pw");p.type=p.type==="password"?"text":"password";};
+document.getElementById("bSheet").onclick=()=>{
+  const er=document.getElementById("err");er.innerText="";const n=document.getElementById("nm").value.trim(),p=document.getElementById("pw").value.trim();
+  if(n.length<3){er.innerText="Isi Nama Online - Nama Lengkap terlebih dahulu.";return;}
+  if(p!==PASS_MULAI){er.innerText="Password salah! Silakan cek kembali password mulai.";return;}
+  if(document.getElementById("kode").value.trim()&&!loadKode(er))return;uNm=n;document.getElementById("s1").classList.add("hide");
+  const si=document.getElementById("sInfo");si.classList.remove("hide");si.classList.add("bounce-in");
+  document.getElementById("st").innerText="Materi";
+};
+document.getElementById("bStart").onclick=()=>{
+  startTime=Date.now();acakSoal();
+  document.getElementById("sInfo").classList.add("hide");document.getElementById("s2").classList.remove("hide");
+  document.getElementById("tmr").classList.remove("hide");document.getElementById("tTrack").classList.remove("hide");render();
+};
+function startTimer(){
+  clearInterval(tmrId);detik=0;qStart=Date.now();
+  const el=document.getElementById("tmr"),tb=document.getElementById("tBar");
+  el.classList.remove("warn");el.innerText="0";
+  tb.classList.remove("warn");tb.style.transition="none";tb.style.width="0%";
+  void tb.offsetWidth;
+  tb.style.transition="width "+BATAS_MERAH+"s linear";tb.style.width="100%";
+  tmrId=setInterval(()=>{detik++;el.innerText=detik;if(detik>=BATAS_MERAH){el.classList.add("warn");tb.classList.add("warn");}},1000);
+}
+function stopTimerBar(){clearInterval(tmrId);const tb=document.getElementById("tBar"),w=getComputedStyle(tb).width;tb.style.transition="none";tb.style.width=w;}
+function triggerLock(){
+  lockCnt++;spamCnt=0;
+  const ov=document.getElementById("lockScreen"),sc=document.getElementById("lockSec");
+  let rem=LOCK_DETIK;sc.innerText=rem;ov.classList.remove("hide");
+  const lkId=setInterval(()=>{rem--;sc.innerText=rem;if(rem<=0){clearInterval(lkId);ov.classList.add("hide");idx=0;tryCnt++;acakSoal();render();}},1000);
+}
+function updStreak(){const el=document.getElementById("stk");el.innerText="Streak "+streak;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}
+function acakOpsi(a,b,uid){
+  let p=a.map((t,i)=>({t,ok:i===b,id:i})),s="";
+  do{for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}s=p.map(x=>x.id).join("-");}while(p.length>1&&s===prevSeq[uid]);
+  prevSeq[uid]=s;return p;
+}
+function render(){
+  const d=qList[idx];document.getElementById("bar").style.width=(idx/qList.length*100)+"%";document.getElementById("st").innerText="Soal "+(idx+1)+"/"+qList.length;
+  const s2=document.getElementById("s2");s2.classList.remove("bounce-in");void s2.offsetWidth;s2.classList.add("bounce-in");
+  const cb=document.getElementById("cBox");cb.innerHTML="";
+  if(d.t==="wa"){
+    cb.innerHTML=`<div class="wa-box"><div class="wa-top"><div class="wa-av">👤</div><div><div class="wa-name">${d.sender||"NASABAH"}</div><div class="wa-stat">online • WhatsApp Business</div></div></div><div class="wa-body" id="chatThread"><div class="wa-bbl">${d.m}<span class="wa-time">${d.jam||"09:00"}</span></div></div></div>`;
+  }else{
+    const div=document.createElement("div");div.className="sop "+d.t;div.innerText=d.m;cb.appendChild(div);
+  }
+  document.getElementById("qTxt").innerText=d.q;
+  const ob=document.getElementById("oBox");ob.innerHTML="";document.getElementById("fBox").style.display="none";document.getElementById("bNext").classList.add("hide");document.getElementById("bRetry").classList.add("hide");
+  const sh=acakOpsi(d.o,d.b,d.uid);curOk=sh.findIndex(x=>x.ok);
+  sh.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="opt flip-in";b.style.animationDelay=(i*0.12)+"s";b.innerText=m.t;b.onclick=()=>pick(b,i);ob.appendChild(b);});
+  startTimer();
+}
+function pick(b,i){
+  stopTimerBar();const d=qList[idx],cepat=(Date.now()-qStart)<2000;
+  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+  if(d.t==="wa"){
+    const wt=document.getElementById("chatThread"),out=document.createElement("div");
+    out.className="wa-out";
+    const tickHtml=i===curOk?'<span class="tick">✓✓</span>':'<span>✓</span>';
+    out.innerHTML=`${b.innerText}<span class="wa-time">${d.jamOut||"09:01"} ${tickHtml}</span>`;
+    wt.appendChild(out);
+  }
+  const fb=document.getElementById("fBox");fb.style.display="block";
+  if(i===curOk){
+    sfx("ok");streak++;if(streak>maxStr)maxStr=streak;updStreak();b.classList.add("ok","bounce-ok");fb.className="fb ok bounce-in";
+    const ketSla=detik>=BATAS_MERAH?" (⚠️ Melebihi SLA 60)":"";
+    fb.innerText="TEPAT! Waktu respons: "+detik+ketSla+"\n"+d.i;
+    const nx=document.getElementById("bNext");nx.classList.remove("hide");nx.innerText=idx===qList.length-1?"Lihat Hasil & Kirim Laporan":"Lanjut ke Soal Berikutnya";
+  }else{
+    sfx("no");streak=0;updStreak();spamCnt++;if(cepat)fastCnt++;if(d.t==="wa")waWrong++;wrongQ.push(d.uid);
+    b.classList.add("no");document.querySelectorAll(".opt")[curOk].classList.add("ok");
+    const bx=document.getElementById("box");bx.classList.remove("shake");void bx.offsetWidth;bx.classList.add("shake");
+    if(spamCnt>=3){
+      fb.className="fb no bounce-in";fb.innerText="⚠️ TERDETEKSI ASAL JAWAB (3/3)! Mengunci layar 15 detik...";
+      setTimeout(triggerLock,900);
+    }else{
+      const note=cepat?" (Terlalu cepat < 2 detik, jangan asal klik!)":"";
+      fb.className="fb no bounce-in";fb.innerText=`KURANG TEPAT! [Peringatan Anti-Spam: ${spamCnt}/3]${note}\n${d.i}\n\nAnda harus mengulang dari soal pertama.`;
+      document.getElementById("bRetry").classList.remove("hide");
+    }
+  }
+}
+document.getElementById("bNext").onclick=()=>{idx++;idx<qList.length?render():finish();};
+document.getElementById("bRetry").onclick=()=>{idx=0;tryCnt++;acakSoal();render();};
+function launchConfetti(){
+  const cv=document.getElementById("cfx"),cx=cv.getContext("2d");cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const cols=["#0066cc","#10b981","#f59e0b","#ef4444","#38bdf8","#a855f7"];
+  const pts=Array.from({length:120},()=>({x:Math.random()*cv.width,y:Math.random()*-cv.height,w:9,h:6,c:cols[Math.floor(Math.random()*cols.length)],vy:2.5+Math.random()*3.5,vx:-2+Math.random()*4,r:Math.random()*360}));
+  let fr=0;(function loop(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.r+=5;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r*Math.PI/180);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});if(++fr<210)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height);})();
+}
+function finish(){
+  stopTimerBar();sfx("win");launchConfetti();
+  document.getElementById("tmr").classList.add("hide");document.getElementById("stk").classList.add("hide");document.getElementById("tTrack").classList.add("hide");document.getElementById("s2").classList.add("hide");
+  const s3=document.getElementById("s3");s3.classList.remove("hide");s3.classList.add("bounce-in");document.getElementById("bar").style.width="100%";document.getElementById("st").innerText="LULUS 100%";
+  const sec=Math.max(1,Math.floor((Date.now()-startTime)/1000)),avg=(sec/qList.length).toFixed(1);
+  let gelar="🛡️ TELITI & AKURAT";
+  if(avg<=15&&tryCnt===1)gelar="⚡ FLASH RESPONDER (SLA TOP)";
+  else if(avg<=30)gelar="🚀 FAST & ACCURATE AGENT";
+  document.getElementById("slaBadge").innerText=gelar;
+  document.getElementById("slaSub").innerText="Rata-rata kecepatan respons: "+avg+" /soal";
+  const got=BDG.filter(b=>b.f());document.getElementById("bdg").innerHTML=BDG.map((b,k)=>'<div class="bd '+(b.f()?'':'off')+'" style="animation-delay:'+(k*0.1)+'s"><span>'+(b.f()?b.i:'🔒')+'</span>'+b.n+'<small>'+(b.f()?'Didapat':b.h)+'</small></div>').join("");
+  const t=new Date().toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"});
+  const sol=wrongQ.length?[...new Set(wrongQ)].map(u=>u+1).join(", "):"-";const infoLock=lockCnt>0?` | Lock: ${lockCnt}x`:"";
+  msg="*LAPORAN PROGRAM TERUJI*\n_(Tes Edukasi & Refreshment Uji Informasi)_\nMateri: Biaya Admin BCA 2027\nAgent: "+uNm+"\nWaktu Selesai: "+t+" WIB\nTotal Waktu: "+sec+" (Avg "+avg+"/soal)\nPredikat: "+gelar+"\nPercobaan ke-"+tryCnt+infoLock+" | Nilai: 100/100\nSoal salah: "+sol+"\nLencana: "+got.length+"/"+BDG.length;
+  document.getElementById("rWa").innerText=msg;const base=msg;
+  sig([uNm,t,sec,tryCnt,lockCnt,sol,got.length].join("|")).then(c=>{msg=base+"\nKode Validasi: "+c;document.getElementById("rWa").innerText=msg;});
+  const waHost="api.whatsapp"+".com";
+  document.getElementById("bWa").onclick=()=>window.open("https://"+waHost+"/send?text="+encodeURIComponent(msg),"_blank");
+  document.getElementById("bCp").onclick=()=>{navigator.clipboard.writeText(msg);const b=document.getElementById("bCp");b.innerText="✅ Laporan Tersalin!";setTimeout(()=>b.innerText="📋 Salin Teks Laporan",2000);};
+}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function soalHtml(L){const c={};L.forEach(x=>[...new Set(x.salah)].forEach(n=>c[n]=(c[n]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,5);
+  if(!k.length)return '<div class="sop g">Tidak ada soal yang dijawab salah.</div>';
+  return '<h3 style="color:#003d79;font-size:.9rem;margin:.6rem 0 2px">Soal paling sering salah</h3><table class="tbl"><tr><th>No</th><th>Soal</th><th>Agen</th></tr>'+k.map(n=>'<tr><td>'+n+'</td><td>'+esc(S[n-1]?S[n-1].q:"Soal "+n+" (teks tidak tersedia)")+'</td><td>'+c[n]+'/'+L.length+'</td></tr>').join("")+'</table>';}
+function okSoal(a){return Array.isArray(a)&&a.length>0&&a.length<=10&&a.every(x=>x&&typeof x.q==="string"&&x.q.length<=400&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(o=>typeof o==="string"&&o.length>0&&o.length<=400));}
+function loadKode(er){if(kodeLoaded)return true;try{const a=JSON.parse(decodeURIComponent(escape(atob($("kode").value.trim().replace(/^TRJ1:/,"")))));
+  if(!okSoal(a))throw 0;a.forEach(x=>S.push({t:"",m:String(x.m||"").slice(0,400),q:x.q,o:x.o,b:0,i:String(x.i||"").slice(0,400)}));kodeLoaded=true;return true;}catch(e){$("kode").classList.remove("hide");er.innerText="Kode Soal tidak terbaca. Minta kode baru dari TL.";return false;}}
+function drawTl(){$("tlList").innerHTML=tlSoal.map((x,k)=>'<div class="sop g">Soal '+(S.length-tlSoal.length+k+1)+': '+esc(x.q)+'</div>').join("");}
+$("tlAdd").onclick=()=>{const v=id=>$(id).value.trim(),e=$("tlErr");e.innerText="";
+  if(!v("tlQ")||!v("tlA")||!v("tlB")||!v("tlC")){e.innerText="Isi pertanyaan, 1 jawaban benar, dan 2 jawaban salah.";return;}
+  if(tlSoal.length>=10){e.innerText="Maksimal 10 soal per kode.";return;}
+  const x={t:"",m:v("tlM"),q:v("tlQ"),o:[v("tlA"),v("tlB"),v("tlC")],b:0,i:v("tlI")||"Sesuai informasi resmi."};
+  tlSoal.push(x);S.push({...x});["tlM","tlQ","tlA","tlB","tlC","tlI"].forEach(id=>$(id).value="");drawTl();};
+$("tlCopy").onclick=()=>{const e=$("tlErr");if(!tlSoal.length){e.innerText="Belum ada soal. Tambah dulu.";return;}
+  const code="TRJ1:"+btoa(unescape(encodeURIComponent(JSON.stringify(tlSoal))));$("tlCode").value=code;$("tlCode").classList.remove("hide");$("tlCode").select();
+  try{navigator.clipboard.writeText(code).then(()=>{e.innerText="Kode tersalin. Kirim ke agen lewat WhatsApp.";}).catch(()=>{e.innerText="Salin manual dari kotak di bawah.";});}catch(x){e.innerText="Salin manual dari kotak di bawah.";}};
+
+const HASH_TL="05b9e5e5aacb2a477d04eb3fb8e00a1ac1eb704b9de5899160b0b3392a71df68";
+let tlFail=0,tlWait=0;
+const SALT="TRJ-SMG-2027-k7";
+async function sig(c){return "TRJ-"+(await sha(SALT+c)).slice(0,12).toUpperCase();}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+$("bMute").onclick=()=>{muted=!muted;$("bMute").innerText=muted?"🔇":"🔊";};
+const PAN=["s1","sMenu","sKode","sGate","sTL"];
+function go(id,lb){PAN.forEach(p=>$(p).classList.add("hide"));$(id).classList.remove("hide");$("st").innerText=lb;}
+$("bMenu").onclick=()=>go("sMenu","Menu");
+$("bMBack").onclick=()=>go("s1","Login");
+$("bMK").onclick=()=>go("sKode","Kode Soal");
+$("bMT").onclick=()=>go("sGate","Menu TL");
+$("bKBack").onclick=()=>go("sMenu","Menu");
+$("bGBack").onclick=()=>go("sMenu","Menu");
+$("bKLoad").onclick=()=>{const e=$("kErr");e.style.color="#dc2626";e.innerText="";if(!$("kode").value.trim()){e.innerText="Tempel kode dulu.";return;}const n0=S.length;if(loadKode(e)){e.style.color="#059669";e.innerText=S.length>n0?"✅ "+(S.length-n0)+" soal dari TL siap dipakai.":"Kode sudah dimuat.";}};
+function tab(n){["Rek","Val","Buat"].forEach(k=>{$("tl"+k).classList.toggle("hide",k!==n);$("tab"+k).classList.toggle("on",k===n);});}
+["Rek","Val","Buat"].forEach(k=>$("tab"+k).onclick=()=>tab(k));
+function pf(b,r){const m=b.match(r);return m?m[1].trim():"";}
+$("bVal").onclick=async()=>{
+  const bl=$("taVal").value.split("*LAPORAN PROGRAM TERUJI*").slice(1),o=$("valOut");
+  if(!bl.length){o.innerHTML='<div class="sop r">Belum ada laporan yang terbaca. Tempel laporan lengkap dari agen.</div>';return;}
+  const rows=[];let ok=0,bad=0,old=0;
+  for(const b of bl){
+    const nama=pf(b,/Agent:\s*(.+)/),wk=pf(b,/Waktu Selesai:\s*(.+?) WIB/),sec=pf(b,/Total Waktu:\s*(\d+)/),avg=+pf(b,/Avg\s*([\d.]+)/),coba=+(pf(b,/Percobaan ke-(\d+)/)||1),lk=+(pf(b,/Lock:\s*(\d+)x/)||0),sl=pf(b,/Soal salah:\s*(.+)/),len=pf(b,/Lencana:\s*(\d+)\//),kode=pf(b,/Kode Validasi:\s*(\S+)/);
+    const notes=[];let st,valid=false;
+    if(!kode||!sl){st="\u26a0\ufe0f Versi lama";notes.push("Tidak ada kode validasi. Minta agen mengulang di versi terbaru.");old++;}
+    else if(await sig([nama,wk,sec,coba,lk,sl,len].join("|"))!==kode){st="\u274c Tidak valid";notes.push("Isi laporan tidak cocok dengan kodenya, kemungkinan diubah.");bad++;}
+    else{st="\u2705 Valid";valid=true;ok++;}
+    if(avg&&avg<3)notes.push("Rata-rata kurang dari 3 detik per soal, perlu dicek.");
+    if(coba>1&&sl==="-")notes.push("Mengulang tapi tidak ada soal salah, tidak konsisten.");
+    if(lk>0&&coba<=lk)notes.push("Jumlah kunci tidak sesuai jumlah percobaan.");
+    if(valid&&notes.length)st="\u26a0\ufe0f Valid, perlu dicek";
+    rows.push('<tr><td>'+esc(nama||"-")+'</td><td>'+st+'</td><td>'+esc(notes.join(" ")||"-")+'</td></tr>');
+  }
+  o.innerHTML='<div class="sum"><div><b>'+ok+'</b>valid</div><div><b>'+bad+'</b>tidak valid</div><div><b>'+old+'</b>versi lama</div></div><table class="tbl"><tr><th>Agen</th><th>Status</th><th>Catatan</th></tr>'+rows.join("")+'</table>';
+};
+$("bValS").onclick=async()=>{
+  const mk=async(n,w,c,l,s,len,tamper)=>{const t="22/12/26 10.15",k=await sig([n,t,w,c,l,s,len].join("|"));return "*LAPORAN PROGRAM TERUJI*\nAgent: "+n+"\nWaktu Selesai: "+t+" WIB\nTotal Waktu: "+(tamper?w-60:w)+" (Avg "+(w/9).toFixed(1)+"/soal)\nPercobaan ke-"+c+(l?" | Lock: "+l+"x":"")+" | Nilai: 100/100\nSoal salah: "+s+"\nLencana: "+len+"/5\nKode Validasi: "+k;};
+  $("taVal").value=[await mk("Agent Contoh A",96,1,0,"-",5),await mk("Agent Contoh B",190,3,1,"3, 5",2,true)].join("\n\n");
+};
+$("tlGo").onclick=async()=>{const e=$("tlGErr");
+  if(Date.now()<tlWait){e.innerText="Terlalu banyak percobaan. Tunggu sebentar.";return;}
+  let h="";try{h=await sha($("tlPw").value);}catch(x){e.innerText="Browser tidak mendukung pengecekan password.";return;}
+  if(h===HASH_TL){tlFail=0;e.innerText="";$("tlPw").value="";go("sTL","Menu TL");}
+  else{tlFail++;e.innerText="Password TL salah.";if(tlFail>=3){tlWait=Date.now()+30000;tlFail=0;e.innerText="Salah 3 kali. Coba lagi 30 detik lagi.";}}};
+$("bBack").onclick=()=>{$("sTL").classList.add("hide");$("s1").classList.remove("hide");$("st").innerText="Login";};
+function parseRep(t){return t.split("*LAPORAN PROGRAM TERUJI*").slice(1).map(b=>{const g=r=>{const m=b.match(r);return m?m[1].trim():""};return{nama:g(/Agent:\s*(.+)/),avg:+(g(/Avg\s*([\d.]+)/)||0),coba:+(g(/Percobaan ke-(\d+)/)||1),lock:+(g(/Lock:\s*(\d+)x/)||0),len:+(g(/Lencana:\s*(\d+)\//)||0),salah:(g(/Soal salah:\s*(.+)/).match(/\d+/g)||[]).map(Number)}}).filter(x=>x.nama);}
+$("bRekap").onclick=()=>{
+  const m=new Map();parseRep($("taRep").value).forEach(x=>m.set(x.nama.toLowerCase(),x));const L=[...m.values()];
+  if(!L.length){$("rekapOut").innerHTML='<div class="sop r">Belum ada laporan yang terbaca. Tempel laporan lengkap dari agen.</div>';return;}
+  const av=a=>(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1),p1=L.filter(x=>x.coba===1).length;
+  const ros=$("taRos").value.split("\n").map(x=>x.trim()).filter(Boolean),belum=ros.filter(n=>!m.has(n.toLowerCase()));
+  $("rekapOut").innerHTML='<div class="sum"><div><b>'+L.length+'</b>agen lulus</div><div><b>'+Math.round(p1/L.length*100)+'%</b>lulus percobaan 1</div><div><b>'+av(L.map(x=>x.coba))+'</b>rata-rata percobaan</div><div><b>'+av(L.map(x=>x.avg))+' dtk</b>rata-rata per soal</div><div><b>'+L.reduce((s,x)=>s+x.lock,0)+'</b>kali terkunci</div></div><table class="tbl"><tr><th>Agen</th><th>Coba</th><th>Dtk/soal</th><th>Lock</th><th>Lencana</th></tr>'+L.map(x=>'<tr><td>'+esc(x.nama)+'</td><td>'+x.coba+'</td><td>'+x.avg+'</td><td>'+x.lock+'</td><td>'+x.len+'/5</td></tr>').join("")+'</table>'+soalHtml(L)+(ros.length?'<div class="sop '+(belum.length?'r':'g')+'"><b>Belum mengirim ('+belum.length+'/'+ros.length+'):</b> '+(belum.length?esc(belum.join(", ")):"semua sudah mengirim")+'</div>':"");
+};
+$("bSampel").onclick=()=>{
+  const mk=(n,w,a,c,l,s,b)=>"*LAPORAN PROGRAM TERUJI*\nAgent: "+n+"\nTotal Waktu: "+w+" (Avg "+a+"/soal)\nPercobaan ke-"+c+(l?" | Lock: "+l+"x":"")+" | Nilai: 100/100\nSoal salah: "+s+"\nLencana: "+b+"/5";
+  $("taRep").value=[mk("Agent Contoh A",96,10.7,1,0,"-",5),mk("Agent Contoh B",190,21.1,3,1,"3, 5, 6",2),mk("Agent Contoh C",120,13.3,2,0,"5",3),mk("Agent Contoh D",88,9.8,1,0,"-",4)].join("\n\n");
+  $("taRos").value="Agent Contoh A\nAgent Contoh B\nAgent Contoh C\nAgent Contoh D\nAgent Contoh E";
+};
+</script>
+</body>
+</html>
