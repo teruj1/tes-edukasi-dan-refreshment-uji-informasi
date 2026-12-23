@@ -147,17 +147,8 @@ body{padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(
   </div>
   <div class="pad hide" id="sMenu">
     <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:8px">☰ Menu</h2>
-    <button type="button" class="btn bp" id="bMK">🔑 Masukkan Kode Soal dari TL</button>
     <button type="button" class="btn bc" id="bMT">📊 Menu TL (khusus TL)</button>
     <button type="button" class="btn bg" id="bMBack">← Kembali</button>
-  </div>
-  <div class="pad hide" id="sKode">
-    <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:4px">🔑 Kode Soal dari TL</h2>
-    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">Tempel kode dari TL untuk menambah soal. Kosongkan kalau tidak ada.</p>
-    <textarea class="ta" id="kode" style="min-height:70px" placeholder="Tempel Kode Soal di sini"></textarea>
-    <div class="err" id="kErr"></div>
-    <button type="button" class="btn bp" id="bKLoad">Muat Soal</button>
-    <button type="button" class="btn bg" id="bKBack">← Menu</button>
   </div>
   <div class="pad hide" id="sGate">
     <h2 style="color:#003d79;font-size:1.05rem;margin-bottom:4px">📊 Menu TL</h2>
@@ -169,28 +160,14 @@ body{padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(
   </div>
   <div class="pad hide" id="sTL">
     <h2 style="color:#003d79;font-size:1.02rem;margin-bottom:4px">📊 Menu TL</h2>
-    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">Pantau hasil agen dan buat soal tambahan.</p>
-    <div class="tabs"><button type="button" class="tab on" id="tabRek">Rekap</button><button type="button" class="tab" id="tabVal">Validasi</button><button type="button" class="tab" id="tabBuat">Buat Soal</button></div>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">Pantau hasil agen dan validasi laporan.</p>
+    <div class="tabs"><button type="button" class="tab on" id="tabRek">Rekap</button><button type="button" class="tab" id="tabVal">Validasi</button></div>
     <div id="tlRek"><textarea class="ta" id="taRep" placeholder="Tempel laporan TERUJI di sini..."></textarea>
     <textarea class="ta" id="taRos" style="min-height:60px" placeholder="Daftar agen, satu nama per baris (opsional)"></textarea>
     <button type="button" class="btn bp" id="bRekap">Hitung Rekap</button>
     <button type="button" class="btn bg" id="bSampel">Isi data contoh</button>
     <div id="rekapOut"></div></div>
     <div id="tlVal" class="hide"><p style="font-size:.78rem;color:#475569;margin-bottom:6px">Tempel laporan agen untuk memeriksa apakah isinya masih asli dan wajar.</p><textarea class="ta" id="taVal" placeholder="Tempel laporan TERUJI di sini..."></textarea><button type="button" class="btn bp" id="bVal">Periksa Keaslian</button><button type="button" class="btn bg" id="bValS">Isi contoh laporan</button><div id="valOut"></div></div>
-    <div id="tlBuat" class="hide">
-    <h3 style="color:#003d79;font-size:.92rem;margin:.9rem 0 4px">✏️ Buat soal sendiri</h3>
-    <p style="font-size:.76rem;color:#475569;margin-bottom:6px">Untuk info baru. Isi sesuai sumber resmi, lalu kirim Kode Soal ke agen lewat WhatsApp.</p>
-    <textarea class="ta" id="tlM" style="min-height:50px" placeholder="Info singkat yang tampil di atas soal"></textarea>
-    <input class="inp" id="tlQ" placeholder="Pertanyaan">
-    <input class="inp" id="tlA" placeholder="Jawaban BENAR">
-    <input class="inp" id="tlB" placeholder="Jawaban salah 1">
-    <input class="inp" id="tlC" placeholder="Jawaban salah 2">
-    <input class="inp" id="tlI" placeholder="Penjelasan jawaban">
-    <div class="err" id="tlErr"></div>
-    <button type="button" class="btn bp" id="tlAdd">Tambah soal</button>
-    <div id="tlList" style="margin-top:6px"></div>
-    <button type="button" class="btn bc" id="tlCopy">📋 Salin Kode Soal</button>
-    <textarea class="ta hide" id="tlCode" readonly style="min-height:60px;margin-top:6px"></textarea></div>
     <button type="button" class="btn bg" id="bBack">← Kembali</button>
   </div>
 <div class="ftr">Project by Lintang Pratama</div>
@@ -208,10 +185,10 @@ const S = [
   {t:"wa",sender:"NASABAH",jam:"09:14",jamOut:"09:15",m:"Min, kok biaya admin Tahapan Blue Mastercard saya jadi 17rb ya? Ada perubahan ya? 😕",q:"Pilih balasan chat WA yang paling empatik, akurat, dan sesuai standar layanan digital BCA:",o:["Mohon maaf atas ketidaknyamanannya Bapak/Ibu. Betul, mulai 1 Januari 2027 biaya admin bulanan Tahapan Blue Mastercard disesuaikan menjadi Rp17.000, sudah mencakup biaya admin rekening dan kartu, dalam rangka mempertahankan standar pelayanan yang berkualitas.","Halo Bapak/Ibu, memang ada aturan baru dari pusat per 1 Januari 2027, biaya admin naik jadi Rp17.000 untuk semua kartu Blue. Itu sudah ketentuan kantor pusat, jadi mohon dimaklumi saja ya, kami tidak bisa mengubahnya. Terima kasih atas pengertiannya, Bapak/Ibu.","Silakan cek informasi lengkapnya di website resmi bca.co.id ya Bapak/Ibu, karena sejak Januari 2027 tarif memang sudah berubah. Untuk rincian nominalnya, silakan lihat sendiri di sana, terima kasih atas pengertian dan kesabaran Bapak/Ibu, kami harap bisa dimaklumi."],b:0,i:"Gunakan empati di awal, konfirmasi nominal akurat (Rp17.000 untuk Blue Mastercard), jelaskan cakupan (rekening & kartu), dan sebut alasan sesuai pengumuman resmi BCA (mempertahankan standar pelayanan yang berkualitas)."},
   {t:"wa",sender:"NASABAH",jam:"10:27",jamOut:"10:28",m:"Min, saya sama istri sama-sama pakai Tahapan Gold. Kok admin dia Rp18.500 tapi saya Rp19.000 ya?",q:"Pilih balasan chat WA yang paling jelas dan akurat:",o:["Mohon maaf Bapak/Ibu, perbedaan tersebut dikarenakan jenis kartunya. Per 1 Januari 2027, Debit BCA Gold GPN dikenakan Rp18.500 sedangkan Gold Mastercard Rp19.000 (sudah mencakup admin rekening dan kartu).","Halo Bapak/Ibu, seharusnya semua kartu Gold dikenakan biaya sama rata Rp19.000. Mungkin terjadi kesalahan sistem pada salah satu rekening.","Untuk perbedaan biaya admin bulanan tersebut, silakan cek kembali tanggal buka rekening masing-masing ya Bapak/Ibu."],b:0,i:"Debit BCA Gold GPN = Rp18.500, sedangkan Gold Mastercard = Rp19.000 (sudah mencakup biaya admin rekening & kartu)."},
   {t:"",m:"INFO 6 (GOLD MASTERCARD): Tahapan & Tahapan Gold per 1 Jan 2027: Debit BCA Gold Mastercard = Rp19.000.",q:"Nasabah memakai Debit BCA Gold Mastercard. Berapa biaya admin bulanannya per 1 Jan 2027?",o:["Rp18.500","Rp19.000","Rp22.000"],b:1,i:"Debit BCA Gold Mastercard Rp19.000 (Gold GPN Rp18.500)."},
-  {t:"wa",sender:"NASABAH",jam:"13:05",jamOut:"13:06",m:"Min, rekening TabunganKu saya ikut naik adminnya juga ga per Januari?",q:"Pilih balasan chat WA yang paling akurat dan sopan:",o:["Mohon maaf Bapak/Ibu, TabunganKu juga naik menjadi Rp17.000 mulai 1 Januari 2027, sama seperti jenis Tahapan lainnya. Mohon dimaklumi ya, terima kasih banyak atas pengertian Bapak/Ibu.","Baik Bapak/Ibu, untuk TabunganKu biaya admin bulanannya tetap atau tidak berubah pada penyesuaian per 1 Januari 2027, sama seperti Tahapan Xpresi. Terima kasih atas pertanyaannya.","Silakan cek sendiri di website resmi bca.co.id ya Bapak/Ibu, karena kami belum bisa memastikan apakah TabunganKu ikut berubah atau tidak. Terima kasih."],b:1,i:"Tahapan Xpresi & TabunganKu tidak berubah."},
+  {t:"wa",sender:"NASABAH",jam:"13:05",jamOut:"13:06",m:"Min, rekening TabunganKu saya ikut naik adminnya juga ga per Januari?",q:"Pilih balasan chat WA yang paling akurat dan sopan:",o:["Mohon maaf Bapak/Ibu, TabunganKu juga naik menjadi Rp17.000 mulai 1 Januari 2027, sama seperti jenis Tahapan lainnya. Mohon dimaklumi ya, terima kasih banyak atas pengertian Bapak/Ibu.","Baik Bapak/Ibu, untuk TabunganKu biaya admin bulanannya tetap atau tidak berubah pada penyesuaian per 1 Januari 2027. Terima kasih atas pertanyaannya.","Silakan cek sendiri di website resmi bca.co.id ya Bapak/Ibu, karena kami belum bisa memastikan apakah TabunganKu ikut berubah atau tidak. Terima kasih."],b:1,i:"Biaya admin bulanan TabunganKu tetap / tidak berubah."},
   {t:"",m:"INFO 7 (KARTU KHUSUS COUNTER): Tahapan & Tahapan Gold per 1 Jan 2027: Kartu Khusus Counter = Rp17.000.",q:"Nasabah Tahapan memakai Kartu Khusus Counter. Berapa biaya admin bulanannya per 1 Jan 2027?",o:["Rp16.000","Rp17.000","Rp18.500"],b:1,i:"Kartu Khusus Counter Rp17.000 (sama dengan Blue Mastercard)."}
 ];
-let maxStr=0,fastCnt=0,waWrong=0,wrongQ=[],kodeLoaded=false,tlSoal=[];
+let maxStr=0,fastCnt=0,waWrong=0,wrongQ=[];
 const BDG=[
   {i:"🎯",n:"Lulus sekali jalan",h:"Lulus tanpa mengulang",f:()=>tryCnt===1},
   {i:"🧐",n:"Tidak asal klik",h:"Tidak ada jawaban salah yang diklik kurang dari 2 detik",f:()=>fastCnt===0},
@@ -238,7 +215,7 @@ document.getElementById("bSheet").onclick=()=>{
   const er=document.getElementById("err");er.innerText="";const n=document.getElementById("nm").value.trim(),p=document.getElementById("pw").value.trim();
   if(n.length<3){er.innerText="Isi Nama Online - Nama Lengkap terlebih dahulu.";return;}
   if(p!==PASS_MULAI){er.innerText="Password salah! Silakan cek kembali password mulai.";return;}
-  if(document.getElementById("kode").value.trim()&&!loadKode(er))return;uNm=n;document.getElementById("s1").classList.add("hide");
+  uNm=n;document.getElementById("s1").classList.add("hide");
   const si=document.getElementById("sInfo");si.classList.remove("hide");si.classList.add("bounce-in");
   document.getElementById("st").innerText="Materi";
 };
@@ -347,36 +324,21 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function soalHtml(L){const c={};L.forEach(x=>[...new Set(x.salah)].forEach(n=>c[n]=(c[n]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,5);
   if(!k.length)return '<div class="sop g">Tidak ada soal yang dijawab salah.</div>';
   return '<h3 style="color:#003d79;font-size:.9rem;margin:.6rem 0 2px">Soal paling sering salah</h3><table class="tbl"><tr><th>No</th><th>Soal</th><th>Agen</th></tr>'+k.map(n=>'<tr><td>'+n+'</td><td>'+esc(S[n-1]?S[n-1].q:"Soal "+n+" (teks tidak tersedia)")+'</td><td>'+c[n]+'/'+L.length+'</td></tr>').join("")+'</table>';}
-function okSoal(a){return Array.isArray(a)&&a.length>0&&a.length<=10&&a.every(x=>x&&typeof x.q==="string"&&x.q.length<=400&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(o=>typeof o==="string"&&o.length>0&&o.length<=400));}
-function loadKode(er){if(kodeLoaded)return true;try{const a=JSON.parse(decodeURIComponent(escape(atob($("kode").value.trim().replace(/^TRJ1:/,"")))));
-  if(!okSoal(a))throw 0;a.forEach(x=>S.push({t:"",m:String(x.m||"").slice(0,400),q:x.q,o:x.o,b:0,i:String(x.i||"").slice(0,400)}));kodeLoaded=true;return true;}catch(e){$("kode").classList.remove("hide");er.innerText="Kode Soal tidak terbaca. Minta kode baru dari TL.";return false;}}
-function drawTl(){$("tlList").innerHTML=tlSoal.map((x,k)=>'<div class="sop g">Soal '+(S.length-tlSoal.length+k+1)+': '+esc(x.q)+'</div>').join("");}
-$("tlAdd").onclick=()=>{const v=id=>$(id).value.trim(),e=$("tlErr");e.innerText="";
-  if(!v("tlQ")||!v("tlA")||!v("tlB")||!v("tlC")){e.innerText="Isi pertanyaan, 1 jawaban benar, dan 2 jawaban salah.";return;}
-  if(tlSoal.length>=10){e.innerText="Maksimal 10 soal per kode.";return;}
-  const x={t:"",m:v("tlM"),q:v("tlQ"),o:[v("tlA"),v("tlB"),v("tlC")],b:0,i:v("tlI")||"Sesuai informasi resmi."};
-  tlSoal.push(x);S.push({...x});["tlM","tlQ","tlA","tlB","tlC","tlI"].forEach(id=>$(id).value="");drawTl();};
-$("tlCopy").onclick=()=>{const e=$("tlErr");if(!tlSoal.length){e.innerText="Belum ada soal. Tambah dulu.";return;}
-  const code="TRJ1:"+btoa(unescape(encodeURIComponent(JSON.stringify(tlSoal))));$("tlCode").value=code;$("tlCode").classList.remove("hide");$("tlCode").select();
-  try{navigator.clipboard.writeText(code).then(()=>{e.innerText="Kode tersalin. Kirim ke agen lewat WhatsApp.";}).catch(()=>{e.innerText="Salin manual dari kotak di bawah.";});}catch(x){e.innerText="Salin manual dari kotak di bawah.";}};
 
-const HASH_TL="05b9e5e5aacb2a477d04eb3fb8e00a1ac1eb704b9de5899160b0b3392a71df68";
+const HASH_TL="dda01f0d01c1b0caae06d1d4f6bd40adedc7ebf71a123a2a2924c391d7780094";
 let tlFail=0,tlWait=0;
 const SALT="TRJ-SMG-2027-k7";
 async function sig(c){return "TRJ-"+(await sha(SALT+c)).slice(0,12).toUpperCase();}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 $("bMute").onclick=()=>{muted=!muted;$("bMute").innerText=muted?"🔇":"🔊";};
-const PAN=["s1","sMenu","sKode","sGate","sTL"];
+const PAN=["s1","sMenu","sGate","sTL"];
 function go(id,lb){PAN.forEach(p=>$(p).classList.add("hide"));$(id).classList.remove("hide");$("st").innerText=lb;}
 $("bMenu").onclick=()=>go("sMenu","Menu");
 $("bMBack").onclick=()=>go("s1","Login");
-$("bMK").onclick=()=>go("sKode","Kode Soal");
 $("bMT").onclick=()=>go("sGate","Menu TL");
-$("bKBack").onclick=()=>go("sMenu","Menu");
 $("bGBack").onclick=()=>go("sMenu","Menu");
-$("bKLoad").onclick=()=>{const e=$("kErr");e.style.color="#dc2626";e.innerText="";if(!$("kode").value.trim()){e.innerText="Tempel kode dulu.";return;}const n0=S.length;if(loadKode(e)){e.style.color="#059669";e.innerText=S.length>n0?"✅ "+(S.length-n0)+" soal dari TL siap dipakai.":"Kode sudah dimuat.";}};
-function tab(n){["Rek","Val","Buat"].forEach(k=>{$("tl"+k).classList.toggle("hide",k!==n);$("tab"+k).classList.toggle("on",k===n);});}
-["Rek","Val","Buat"].forEach(k=>$("tab"+k).onclick=()=>tab(k));
+function tab(n){["Rek","Val"].forEach(k=>{$("tl"+k).classList.toggle("hide",k!==n);$("tab"+k).classList.toggle("on",k===n);});}
+["Rek","Val"].forEach(k=>$("tab"+k).onclick=()=>tab(k));
 function pf(b,r){const m=b.match(r);return m?m[1].trim():"";}
 $("bVal").onclick=async()=>{
   const bl=$("taVal").value.split("*LAPORAN PROGRAM TERUJI*").slice(1),o=$("valOut");
